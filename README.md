@@ -2,6 +2,8 @@
 
 Five tiny files to answer a practical question before slicing: **did a conversion preserve the thing you care about?** A preview can hide missing faces, changes in scale and lost part transforms.
 
+Try two interactive experiments in your browser. [Check the clearance of a scaled hole](https://initial1204.github.io/mesh-preflight-lab/) or [move a cutting plane through overlapping shells](https://initial1204.github.io/mesh-preflight-lab/section.html). Both run without uploading a file.
+
 | Exercise | Input | Test oracle |
 |---|---|---|
 | [Open boundary](boundary.md) | [no-top.stl](fixtures/no-top.stl) | 10 faces, 4 boundary edges |
