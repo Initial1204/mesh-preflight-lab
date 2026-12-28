@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two shells, one slice · Mesh preflight lab</title><link rel="stylesheet" href="lab.css">
+<main><nav><strong>MESH PREFLIGHT LAB</strong><a href="./">← 01 / Check a scaled bore</a></nav><h1>Two shells, one slice</h1>
+<p>Both 20 mm cubes are closed. Each has zero open edges. Move the cutting plane to see where their cross sections overlap. The lower faces are included and the upper faces excluded at exact boundaries.</p>
+<section><form><label>X offset (mm)<input type="number" name="X" min="0" step="1" max="30" value="7" required></label><label>Y offset (mm)<input type="number" name="Y" min="0" step="1" max="30" value="9" required></label><label>Z offset (mm)<input type="number" name="Z" min="0" step="1" max="30" value="11" required></label>
+<label>Slice height (mm) <b id="height"></b></label><input aria-label="Cut height in mm" type="range" name="cut" min="0" max="50" step=".5" value="15"><button type="reset">Reset example</button></form>
+<figure><svg role="img" aria-label="Plan view of two cubes at the selected height" viewBox="0 0 420 260"></svg><output aria-live="polite"></output><figcaption>Plan view, with a 5 mm grid. Amber is the area counted twice by a naive sum.</figcaption></figure></section>
+<h2>Check the result by hand</h2><p>At the default offsets the shared solid spans 13 × 11 × 9 mm. At 15 mm height the union area is 400 + 400 − 143 = 657 mm². At 5 mm only the first cube is present. Set the X offset to 20 mm to make the intersection volume disappear.</p>
+<p>For a different failure mode, use the <a href="https://aistlgenerator.net/stl-repair">damaged owl example</a> to inspect open edges. An edge count can detect a missing face. Finding overlapping closed shells requires a separate geometric test. This simulation is exact for two axis-aligned boxes only.</p>
+<footer><a href="https://github.com/Initial1204/mesh-preflight-lab">Fixtures &amp; source on GitHub</a><small>Created for AI STL Generator with AI assistance</small></footer></main>
+<script>
+const form=document.querySelector("form"), read=id=>Number(form.elements[id].value), result=document.querySelector("output"), diagram=document.querySelector("svg");
+const rect=(x,y,w,h,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'"/>';
+function draw(){
+ if(!form.checkValidity()){result.textContent="Enter values within the indicated ranges.";diagram.innerHTML="";return}
+ const x=read('X'),y=read('Y'),z=read('Z'),h=read('cut'),a=h<20,b=h>=z&&h<z+20;
+const dx=Math.max(0,20-x),dy=Math.max(0,20-y),dupe=a&&b?dx*dy:0,v=dx*dy*Math.max(0,20-z);
+document.querySelector('#height').textContent=h;
+let shapes='';
+if(a)shapes+=rect(0,150,100,100,'#4ad3ac');
+if(b)shapes+=rect(x*5,150-5*y,100,100,'#8ebdfa');
+if(dupe)shapes+=rect(5*x,150,5*dx,5*dy,'#ffaf56');
+for(let n=0;n<=250;n+=25)shapes+='<path d="M0 '+n+'h250 M'+n+' 0v250" stroke="#fff" stroke-opacity=".24"/>';
+diagram.innerHTML='<g transform="translate(8,5)">'+shapes+'</g><g font-size="14" fill="#fff"><text x="279" y="82">A · '+(a?"400":"0")+' mm²</text><text x="279" y="120">B · '+(b?"400":"0")+' mm²</text><text x="279" y="158">Shared · '+dupe+' mm²</text></g>';
+result.textContent="Slice area "+(400*(Number(a)+Number(b))-dupe)+" mm² · Union volume "+(16000-v).toLocaleString('en-US')+" mm³" 
+}
+form.onsubmit=e=>e.preventDefault();form.oninput=draw;form.onreset=()=>requestAnimationFrame(draw);draw()
+</script></html>

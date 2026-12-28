@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will a scaled part still fit? · Mesh preflight lab</title><link rel="stylesheet" href="lab.css">
+<main><nav><strong>MESH PREFLIGHT LAB</strong><a href="section.html">02 / Slice overlapping shells →</a></nav><h1>Will a scaled part still fit?</h1>
+<p>Scale an enclosure to a new height while the pin stays the same size. Compare the new hole diameter to the pin before committing to a print. All dimensions are in millimeters.</p>
+<section><form><label>Original height<input name="h" type="number" min="0.1" step="any" max="1000" value="80" required></label><label>Target height<input name="t" type="number" min="0.1" step="any" max="1000" value="72" required></label><label>Original bore<input name="b" type="number" min="0.1" step="any" max="500" value="6.6" required></label><label>Fixed pin<input name="p" type="number" min="0.1" step="any" max="500" value="6" required></label>
+<label>Gap per side<input name="g" type="number" min="0" step="any" max="50" value="0.15" required></label><button type="reset">Reset example</button></form>
+<figure><svg viewBox="0 0 420 210" role="img" aria-label="Section through a fixed pin in a scaled bore"></svg><output aria-live="polite"></output><figcaption>Teal outlines the bore. The inner circle is the pin. Its dashed outer ring includes the requested clearance.</figcaption></figure></section>
+<h2>Why a 10% reduction can block assembly</h2>
+<p>The original 6.6 mm bore drops to 5.94 mm at 90% scale. A 6 mm pin now overlaps the wall by 0.03 mm on each side. The minimum height is the original height multiplied by (pin diameter + twice the desired gap) / original bore.</p>
+<p>Try a height of 76.4 mm, then 80 mm. For an existing part, set the calculated height in the <a href="https://aistlgenerator.net/stl-resizer">browser STL resizer</a> and inspect the hole in a slicer. The model assumes perfect circular geometry. Check real printer tolerances with a small test coupon.</p>
+<footer><a href="https://github.com/Initial1204/mesh-preflight-lab">Fixtures &amp; source on GitHub</a><small>Created for AI STL Generator with AI assistance</small></footer></main>
+<script>
+const form=document.querySelector("form"), read=id=>Number(form.elements[id].value), result=document.querySelector("output"), diagram=document.querySelector("svg");
+const rect=(x,y,w,h,color)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'"/>';
+function draw(){
+ if(!form.checkValidity()){result.textContent="Enter values within the indicated ranges.";diagram.innerHTML="";return}
+ const h=read("h"),t=read("t"),b=read("b"),p=read("p"),g=read("g"),d=b*t/h,gap=(d-p)/2,minimum=h*(p+2*g)/b,k=88/Math.max(d,p+2*g);
+const ring=(r,fill,stroke,dash='none')=>'<circle cx="112" cy="105" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2" stroke-dasharray="'+dash+'"/>';
+const txt=(y,t)=>'<text x="226" y="'+y+'" fill="#efffff" font-size="14">'+t+'</text>';
+diagram.innerHTML=ring(d*k,"#286366","#64efc6")+ring(p*k,gap<0?"#df7448":"#98b7b8","#fff")+ring((p+2*g)*k,"none","#ffd095","5 5")+ring(d*k,"none","#64efc6")+txt(65,"Bore Ø "+d.toFixed(3)+" mm")+txt(106,"Pin Ø "+p.toFixed(3)+" mm")+txt(147,"Scale "+(100*t/h).toFixed(2)+"%");
+result.textContent=(gap+1e-10>=g?"Nominal fit":gap<0?"Interference":"Gap too small")+" · "+gap.toFixed(3)+" mm per side · Minimum height "+minimum.toFixed(4)+" mm" 
+}
+form.onsubmit=e=>e.preventDefault();form.oninput=draw;form.onreset=()=>requestAnimationFrame(draw);draw()
+</script></html>
