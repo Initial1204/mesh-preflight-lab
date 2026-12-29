@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will the model fit after a quarter turn? | AI STL Generator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101619;color:#f4f8f8;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 20px 60px}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.035em}
+h1{font-size:clamp(31px,5vw,52px);margin-top:10px}
+h2{font-size:22px}
+p{color:#c2cfd2;max-width:78ch}
+a,b,output{color:#71eed2}
+.lab{display:grid;grid-template-columns:1fr 1.55fr;gap:20px;margin:30px 0}
+form,section{border:1px solid #394448;background:#1a2226;border-radius:16px;padding:20px;min-width:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+label{color:#d4dcdf;font-size:14px}
+input,select,button{display:block;border:1px solid #526065;border-radius:8px;padding:10px;width:100%;background:#101619;color:inherit;font:inherit;font-size:16px;margin-top:5px}
+input:invalid{border-color:#ff947a}
+button{cursor:pointer;background:#73edd1;color:#06251f;font-weight:700;border:0}
+:focus-visible{outline:3px solid #e4be76;outline-offset:3px}
+svg{width:100%;display:block;margin:10px 0}
+svg text{font:15px system-ui;fill:#dae7ea}
+output{font-size:20px;font-weight:650;display:block}
+#details{margin-bottom:0;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid #394448;padding-top:16px;margin-top:32px;color:#97a8ad;font-size:14px}
+article{margin-top:30px}
+@media(max-width:750px){.lab{grid-template-columns:1fr}form,section{padding:15px}main{padding:24px 14px}svg text{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<b>AI STL Generator · FDM design lab</b>
+<h1>Will the model fit after a quarter turn?</h1>
+<p>Read the X, Y and Z dimensions from the <a href="https://aistlgenerator.net/stl-viewer">STL viewer</a>. Confirm the millimeter scale in your slicer, then enter the usable build dimensions. Try all six axis assignments without changing the model size.</p>
+<div class="lab">
+<form>
+<h2>Dimensions</h2>
+<div class="fields"><label>Part X (mm)<input id="x" type="number" min="0.001" max="100000" step="any" value="240" required inputmode="decimal"></label><label>Printer X (mm)<input id="bx" type="number" min="0.001" max="100000" step="any" value="220" required inputmode="decimal"></label><label>Part Y (mm)<input id="y" type="number" min="0.001" max="100000" step="any" value="160" required inputmode="decimal"></label><label>Printer Y (mm)<input id="by" type="number" min="0.001" max="100000" step="any" value="180" required inputmode="decimal"></label><label>Part Z (mm)<input id="z" type="number" min="0.001" max="100000" step="any" value="90" required inputmode="decimal"></label><label>Printer Z (mm)<input id="bz" type="number" min="0.001" max="100000" step="any" value="250" required inputmode="decimal"></label></div>
+<button type="reset">Restore example</button>
+</form>
+<section>
+<label>Part axes along printer X, Y, Z<select id="turn">
+<option>XYZ</option><option>XZY</option><option>YXZ</option><option>YZX</option><option>ZXY</option><option>ZYX</option></select></label>
+<p>Dashed outline = usable volume. Filled box = part envelope.</p>
+<output id="status" aria-live="polite"></output>
+<svg id="diagram" role="img" viewBox="0 0 480 240" aria-label="Will the model fit after a quarter turn? diagram"></svg>
+<p id="details"></p>
+</section>
+</div>
+<article><h2>Try a tall orientation</h2>
+<p>A 240 × 160 × 90 mm part exceeds the 220 × 180 × 250 mm printer’s X limit by 20 mm. Select <b>ZYX</b> for a 90° turn about Y. The part now spans 90 × 160 × 240 mm, leaving 130, 20 and 10 mm of total clearance along X, Y and Z.</p>
+<p>Lower printer Z to 239 mm. No axis can now take the 240 mm edge. Restore Z to 250 mm and try <b>YZX</b> to find a second orientation that fits.</p></article>
+<article><h2>What the check covers</h2>
+<p>Quarter turns permute the three axis lengths. Sign changes leave those lengths unchanged, so six assignments cover every axis-aligned case. For each assignment subtract the oriented part length from the printer limit on each axis. A zero margin passes this geometric test.</p>
+<p>Reserve room for brims, clips, supports and toolhead clearance before entering the printer limits. The diagrams show bounding boxes anchored at one corner. They omit arbitrary diagonal rotations, bed shape, stability and overhangs. Check actual toolpaths in the slicer before printing.</p></article>
+<footer>By AI STL Generator · Prepared with AI assistance. The examples use hypothetical dimensions. Calculations run locally.<a style="color:inherit;text-decoration:underline" href="./#workbench">All lab exercises</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const form=document.querySelector('form')
+const fmt=n=>Number(n.toPrecision(6)).toString()
+function draw(){
+  if(!form.checkValidity()){
+    $('status').textContent='Enter a positive value from 0.001 to 100000 in each field.'
+    $('diagram').replaceChildren()
+    $('details').textContent=''
+    return
+  }
+  const [x,bx,y,by,z,bz]=[...form.querySelectorAll('input')].map(el=>el.valueAsNumber)
+  const axes={X:x,Y:y,Z:z}
+  const build=[bx,by,bz]
+  const select=$('turn')
+  const oriented=s=>Array.from(s,c=>axes[c])
+  const fits=s=>oriented(s).every((v,i)=>v<=build[i])
+  const options=Array.from(select.options,o=>o.value).filter(fits)
+  const dims=oriented(select.value)
+  const ok=fits(select.value)
+  $('status').textContent=(ok?'Fits':'Exceeds limits')+' · '+dims.join(' × ')+' mm'
+  const margins=build.map((v,i)=>'XYZ'[i]+' '+fmt(v-dims[i])+' mm')
+  $('details').textContent='Remaining space · '+margins.join(' / ')+'. Fitting assignments · '+(options.join(', ')||'none')+'.'
+  function panel(left,axis,title){
+    const s=Math.min(195/Math.max(bx,dims[0]),155/Math.max(build[axis],dims[axis]))
+    const rect=(w,h,props)=>'<rect x="'+left+'" y="'+(197-h*s)+'" width="'+(w*s)+'" height="'+(h*s)+'" '+props+'/>'
+    const color=dims[0]>bx||dims[axis]>build[axis]?'#ff9678':'#6ef2cf'
+    return '<text x="'+left+'" y="24">'+title+'</text>'+
+      rect(dims[0],dims[axis],'fill="'+color+'" fill-opacity=".28" stroke="'+color+'" stroke-width="2"')+
+      rect(bx,build[axis],'fill="none" stroke="#dae7ea" stroke-width="2" stroke-dasharray="6 4"')+
+      '<text x="'+left+'" y="225">'+dims[0]+' × '+dims[axis]+' mm</text>'
+  }
+  $('diagram').innerHTML=panel(12,1,'Top · X / Y')+panel(255,2,'Front · X / Z')
+}
+$('turn').onchange=draw
+form.addEventListener('reset',()=>{$('turn').selectedIndex=0})
+form.oninput=draw
+form.onsubmit=e=>e.preventDefault()
+form.onreset=()=>setTimeout(draw,0)
+draw()
+</script>
+</body>
+</html>

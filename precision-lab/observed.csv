@@ -1,0 +1,6 @@
+id,X,Y,Z,vertices,collapsed,boundary,overused
+local,0.25,8.0,4.0,8,0,0,0
+limit,0.25,8.0,4.0,8,0,0,0
+lost,0.0,8.0,4.0,4,8,0,0
+slit,0.25,8.0,4.0,9,0,4,0
+flap,1.25,8.0,4.0,9,0,2,1

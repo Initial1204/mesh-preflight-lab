@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enter the minutes and grams lost on each failed attempt. Spread the actual loss across the usable parts and compare it with charging a full print for every failure.">
+<title>What did the failed prints cost? | AI STL Generator</title>
+<style>
+:root{--ink:#162c29;--dim:#536563;--line:#d9e1dc;--p:#086859;--s:#b94426;--mint:#dbf0e6;--paper:#fbfcf9}
+*{box-sizing:border-box}body{margin:0;background:#f1f4ee;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}main,header>div,footer{width:min(1110px,93%);margin:auto}header{background:#113d36;color:#fff}header>div,footer,.row,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{min-height:66px}.brand{font-weight:650;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}.brand svg{width:30px;height:32px}.mono,.tag,.num,td,output{font-family:"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums}.mono,.tag{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.mono{color:#b1dacb}.tag{color:var(--p)}.intro{padding:36px 0 26px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(32px,4.6vw,54px);line-height:1.09;letter-spacing:-.046em;margin:10px 0 13px;font-weight:675;text-wrap:balance}h2{font-size:21px;line-height:1.25;letter-spacing:-.025em}h3{font-size:17px;letter-spacing:-.01em;margin:16px 0 6px}p{max-width:78ch}.intro p{font-size:18px;color:#3f5753}.grid{display:grid;grid-template-columns:minmax(295px,.88fr) minmax(0,2fr);background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 4px 15px #1a483506}.controls{background:var(--paper);padding:22px 24px;border-right:1px solid var(--line)}.controls .row{margin-top:16px;gap:6px;flex-wrap:wrap}label,.controls h3{font-size:14px;font-weight:600}output{font-size:14px;color:var(--p);font-weight:bold}input,select,button{font:inherit;color:inherit;max-width:100%;border:1px solid #a3b7ad;border-radius:8px;background:#fff;padding:7px 10px;accent-color:var(--p)}select{width:100%;font-size:15px;margin-top:7px}input[type=range]{padding:0;width:100%;margin:7px 0 0;height:19px;cursor:pointer;display:block}input[type=number]{width:100%;font-size:16px;font-variant-numeric:tabular-nums}button{cursor:pointer;font-weight:620;font-size:14px;color:var(--p);line-height:1.3;padding:8px 11px}button:hover{background:var(--mint)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #0082a0;outline-offset:3px}button.small{padding:6px 9px;font-size:13px}button.primary{background:var(--p);border-color:var(--p);color:white}.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.viz{padding:24px 28px;min-width:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px}.stat{padding:13px 13px 11px;border-radius:11px;background:#eff4ef}.stat:first-child{background:var(--p);color:white}.stat small{display:block;font-size:13px;line-height:1.3;font-weight:500}.num{display:block;font-size:clamp(19px,2.35vw,29px);letter-spacing:-.055em;line-height:1.25;font-weight:650;margin-top:5px}.chart{width:100%;display:block;overflow:visible;font:15px "Segoe UI",system-ui,sans-serif;fill:var(--dim);margin:4px auto}.chart .axis{fill:var(--ink);font-weight:600}.chart .gridline{stroke:var(--line);stroke-width:1}.chart .zero{stroke:#829a92;stroke-width:1.4}.chart .guide{stroke:#607873;stroke-width:1.5;stroke-dasharray:4 5}.hint,figcaption,footer,.sub{color:var(--dim);font-size:14px}figcaption{margin-top:7px}.reading,.formula{padding:13px 15px;border-radius:9px;background:#e8f4ee;margin-top:15px;color:#165449}.reading{font-size:15px}.formula{font:15px/1.65 Consolas,monospace;overflow-wrap:anywhere}.warning{background:#ffefe5;color:#8e361d}.explain{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(16px,4vw,52px);margin:30px 0}.explain p{margin-top:10px}.explain p,.data p{color:#354c49}.data{border-radius:15px;border:1px solid var(--line);padding:22px 24px;background:white}.data p{margin:8px 0 14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f1f6f3;font-size:13px;font-weight:620}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}.picked{background:#e6f4eb}.neg{color:var(--s)}a{color:#075d51;text-underline-offset:3px;font-weight:620}.next{padding:22px 0 26px}.next p{margin-top:7px}footer{border-top:1px solid #c7d5ce;padding:18px 0 25px;flex-wrap:wrap}.line{border:0;border-top:1px solid var(--line);margin:18px 0 14px}.fields{display:grid;gap:12px 10px;grid-template-columns:1fr 1fr;margin-top:17px}.fields label{display:block}.fields input{margin-top:4px}.fields label span{display:block;font-size:13px}.fields input:invalid{background:#fff1ed;border-color:var(--s)}.error{color:#982f17;font-size:14px;margin-top:10px}.error:empty,[hidden]{display:none!important}
+@media(max-width:930px){.viz{padding:19px}.controls{padding:19px}.stat{padding:11px 8px}.stat small{font-size:12px}.chart{font-size:16px}}
+@media(max-width:795px){.grid,.explain{grid-template-columns:1fr}.controls{border:0;border-bottom:1px solid var(--line)}.intro{padding:25px 0 22px}.intro p{font-size:16px}.grid{border-radius:14px}.explain{margin:24px 0}.viz,.data{padding:18px}.fields{gap:10px}.row{flex-wrap:wrap}.stats{margin-bottom:16px}.num{font-size:clamp(16px,4.15vw,25px)}.heading{flex-wrap:wrap}.chart{font-size:17px}.mono{font-size:11px}.data h2{font-size:19px}.data p{font-size:14px}footer{font-size:13px}}
+@media(max-width:480px){main,header>div,footer{width:94%}header>div{min-height:57px}.brand{font-size:15px;gap:6px}.brand svg{width:24px}.viz{padding:16px 10px}.data{padding:16px 13px}.stat{padding:10px 6px}.stat small{font-size:11px;min-height:2.6em}.stats{gap:5px}.chart{font-size:18px}.reading{padding:10px;font-size:14px}.hint,figcaption{font-size:13px}th,td{padding:7px}.controls{padding:16px}.num{font-size:clamp(15px,4.6vw,21px)}}
+@media print{body{background:white;font-size:11pt}.controls{background:white}.grid{display:block}.controls{border:0}.grid,.explain,.data{break-inside:avoid}header,button,.presets,input[type=range]{display:none}.chart{max-height:280px}.stat:first-child{color:var(--ink)}.viz{padding:15px}.intro{padding:15px 0}.controls .row{margin-top:3px}.controls{padding:10px}.fields{grid-template-columns:repeat(4,1fr)}}
+.attempt{display:grid;grid-template-columns:20px 1fr 1fr 34px;gap:7px;align-items:center;margin-top:8px}.attempt input{min-width:0;width:100%;padding:5px 8px}.attempt button{padding:8px 0;line-height:1.1}.controls .hint{margin-top:8px}.controls h2{font-size:19px}.stat .num{font-size:clamp(17px,2vw,27px)}@media(max-width:520px){.stat .num{font-size:clamp(14px,4vw,20px)}}</style>
+</head>
+<body data-slug="failed-print-log">
+<header><div><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 34" fill="none" stroke="#c8f0dc" stroke-width="1.8" stroke-linejoin="round"><path d="M16 2 30 10V25L16 32 2 25V10Z M2 10 16 18 30 10M16 18V32"/><path d="M2 25 16 2 30 25Z" stroke="#90c9b1"/></svg>AI STL Generator</div><span class="mono">Print lab &nbsp; / &nbsp; 03</span></div></header>
+<main>
+<section class="intro"><div class="tag">FDM economics  /  Failure timing</div>
+<h1>What did the failed prints cost?</h1><p>Enter the minutes and grams lost on each failed attempt. Spread the actual loss across the usable parts and compare it with charging a full print for every failure.</p></section>
+<div class="grid">
+<form class="controls" id="controls" autocomplete="off">
+<div class="heading"><h2>Completed prints</h2><button type="reset" class="small">Reset</button></div>
+<div class="fields"><label><span>Usable parts</span><input type="number" required id="good" value="8" min="1" max="10000" step="1"></label><label><span>Min per good part</span><input type="number" required id="mins" value="120" min="1" max="10080" step="any"></label><label><span>g per good part</span><input type="number" required id="mass" value="60" min="0.01" max="10000" step="any"></label><label><span>Filament $/kg</span><input type="number" required id="kg" value="25" min="0" max="250" step="any"></label><label><span>Machine $/h</span><input type="number" required id="hour" value="1.5" min="0" max="100" step="any"></label><label><span>Extra $ per failure</span><input type="number" required id="restart" value="0.3" min="0" max="500" step="any"></label></div><hr class="line"><div class="heading"><h2>Failed attempts</h2><button type="button" class="small" id="add">+ Add</button></div>
+<p class="hint">One row per failed print. Include all material used before the stop.</p>
+<div class="attempt hint" aria-hidden="true"><span>#</span><span>Minutes</span><span>Grams</span><span></span></div>
+<div id="log"></div>
+<div class="presets"><button class="small" type="button" onclick="loadRows([[12,4],[24,8]])">Early stops</button><button class="small" type="button" onclick="loadRows([[96,48],[108,54]])">Late stops</button><button class="small" type="button" onclick="loadRows([])">No failures</button></div>
+<div class="error" role="alert" id="error"></div></form>
+<section class="viz" id="viz" aria-label="Experiment results">
+<div id="stats" class="stats" aria-live="polite"></div>
+<figure><svg class="chart" id="plot" role="img"></svg><figcaption>Each orange dot is one failed attempt. Overlapping attempts can share a dot. The dashed line shows constant material use from start to finish. Points below it used fewer grams than a time-only estimate would suggest.</figcaption></figure>
+<p class="reading" id="reading" aria-live="polite"></p>
+</section>
+</div>
+<noscript>Enable JavaScript to recalculate the chart and download the data. The worked example below covers the default inputs.</noscript>
+<div class="explain"><section><h2>Allocate the losses</h2><p>Let G be the number of usable parts. This model assumes one part per attempt. Charge filament by the gram and machine occupancy by the minute. Enter any extra cleanup or reset expense once per failure.</p>
+<div class="formula">C(t, g) = t × hourly rate / 60<br>    + g × price per kg / 1,000<br>Unit cost = C(good print) + Σ[C(failure) + reset] / G</div>
+<p>Elapsed time and extruded mass may diverge during travel, heating or a pause. Use logs or weighed waste when available. Treat the result as a historical average for these jobs. It does not estimate the probability of the next failure.</p></section>
+<section><h2>Reproduce the example</h2><p>The default log is a worked example. Eight good parts take 120 minutes and 60 g each. At $1.50/h and $25/kg, each costs $4.50 before failures.</p><p>Two stops use 12 min and 4 g, then 96 min and 28 g. Add $0.30 per cleanup. The failed runs cost $0.70 and $3.40, or $4.10 together. Divide by eight and add $4.50 to get $5.0125 per good part.</p><p>Choose Early stops and Late stops. Both cases keep the same 20% failure rate while the cost changes.</p></section></div>
+<section class="data" id="data"><div class="heading"><h2>Cost ledger in USD</h2><button type="button" id="csv" class="primary">Download CSV</button></div><p class="sub">The good-parts row covers all completed prints. Each following row covers one failed attempt. Full precision is used before rounding. The full-print comparison includes the same cleanup charge.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Cost ledger in USD"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></section>
+<section class="next"><h2>Use a consistent hourly rate</h2><p>Use the <a href="https://aistlgenerator.net/3d-printing-cost-calculator">3D printing cost calculator</a> to check the cost of a completed job. Keep power and machine expenses in the hourly rate here if they are billed by time. Avoid adding a second failure allowance.</p></section>
+</main>
+<footer><span>Created by AI STL Generator. The linked tool is ours.</span><span>All calculations run in this browser.</span><a style="color:inherit;text-decoration:underline" href="./#workbench">All lab exercises</a></footer>
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const n=id=>Number($(id).value);
+const fmt=(x,d=1)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=x=>'$'+fmt(x,2);
+const delta=(x,d=1)=>(x>0?'+':'')+fmt(x,d);
+const mint='#087665',clay='#bc4828',ink='#153d36',pale='#d9ece1';
+const line=(x1,y1,x2,y2,c='gridline')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+c+'"/>';
+const label=(x,y,t,anchor='middle',cl='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cl+'">'+t+'</text>';
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const path=(coords,c,w=2.5)=>'<polyline points="'+coords.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+function plot(h,content,summary){
+ $('plot').setAttribute('viewBox','0 0 660 '+h);
+ $('plot').setAttribute('aria-label',summary);
+ $('plot').innerHTML=content;
+}
+function show(stats,reading,warn=false){
+ $('stats').innerHTML=stats.map(([k,v])=>'<div class="stat"><small>'+k+'</small><strong class="num">'+v+'</strong></div>').join('');
+ $('reading').textContent=reading;
+ $('reading').className='reading'+(warn?' warning':'');
+}
+let exportRows=[];
+function table(head,rows,selected=-1){
+ exportRows=[head,...rows];
+ $('thead').innerHTML='<tr>'+head.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr>';
+ $('tbody').innerHTML=rows.map((row,i)=>'<tr class="'+(selected===i?'picked':'')+'">'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+$('csv').addEventListener('click',()=>{
+ const raw=exportRows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const temp=URL.createObjectURL(new Blob([raw],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=temp;a.download=document.body.dataset.slug+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(temp),1500);
+});
+function refresh(){
+ const bad=[...$('controls').querySelectorAll('input')].find(e=>!e.validity.valid);
+ $('error').textContent=bad?'Check the highlighted value. '+bad.validationMessage:'';
+ $('viz').hidden=$('data').hidden=!!bad;
+ if(bad)return;
+ $('controls').querySelectorAll('output').forEach(o=>o.textContent=fmt(n(o.htmlFor.value),Number(o.dataset.d))+o.dataset.unit);
+ update();
+}
+function preset(overrides){for(const [key,v] of Object.entries(overrides))$(key).value=v;refresh()}
+$('controls').addEventListener('input',refresh);
+$('controls').addEventListener('reset',()=>setTimeout(()=>{if(typeof resetRows==='function')resetRows();refresh()},0));
+$('controls').addEventListener('submit',e=>e.preventDefault());
+
+function renumber(){
+ [...$('log').children].forEach((row,i)=>{
+  row.firstElementChild.textContent=i+1;
+  row.children[1].setAttribute('aria-label','Failed attempt '+(i+1)+' minutes');
+  row.children[2].setAttribute('aria-label','Failed attempt '+(i+1)+' grams');
+  row.lastElementChild.setAttribute('aria-label','Remove failure '+(i+1));
+ });
+}
+function addRow(t,g){
+ const row=document.createElement('div');
+ row.className='attempt';
+ row.innerHTML='<span></span><input type="number" min="0" max="10080" step="any" required><input type="number" min="0" max="10000" step="any" required><button type="button" title="Remove this attempt">×</button>';
+ row.children[1].value=t;row.children[2].value=g;
+ row.lastElementChild.onclick=()=>{
+  const neighbor=row.nextElementSibling||row.previousElementSibling;
+  row.remove();renumber();refresh();
+  (neighbor?neighbor.lastElementChild:$('add')).focus();
+ };
+ $('log').appendChild(row);
+}
+function loadRows(rows){$('log').replaceChildren();for(const [t,g] of rows)addRow(t,g);renumber();refresh()}
+function resetRows(){loadRows([[12,4],[96,28]])}
+$('add').onclick=()=>{addRow(0,0);renumber();refresh();$('log').lastElementChild.children[1].focus()};
+function update(){
+ const good=n('good'),t=n('mins'),g=n('mass'),kg=n('kg'),hour=n('hour'),restart=n('restart');
+ const cost=(time,mass)=>time*hour/60+mass*kg/1000;
+ const failed=[...$('log').children].map(row=>[Number(row.children[1].value),Number(row.children[2].value)]);
+ const count=failed.length;
+ const clean=cost(t,g),spent=failed.reduce((sum,[m,w])=>sum+cost(m,w)+restart,0);
+ const unit=clean+spent/good,full=clean+count*(clean+restart)/good;
+ const maxX=Math.max(t,...failed.map(a=>a[0])),maxY=Math.max(g,...failed.map(a=>a[1]));
+ const x=value=>85+534*value/maxX,y=value=>330-264*value/maxY;
+ let s=label(84,32,'Filament used (g)','start','axis');
+ for(let i=0;i<=4;i++){
+  const tx=maxX*i/4,gy=maxY*i/4;
+  s+=line(85,y(gy),619,y(gy))+line(x(tx),66,x(tx),330);
+  s+=label(76,y(gy)+5,+gy.toFixed(maxY<1?3:2),'end')+label(x(tx),356,+tx.toFixed(2));
+ }
+ s+=line(85,330,x(t),y(g),'guide')+dot(x(t),y(g),11,mint)+dot(x(t),y(g),5,'white');
+ failed.forEach(([m,w],i)=>{
+  s+='<circle cx="'+x(m)+'" cy="'+y(w)+'" r="7" opacity=".90" fill="'+clay+'" stroke="white" stroke-width="1.5"><title>Failure '+(i+1)+' · '+m+' min · '+w+' g · '+usd(cost(m,w)+restart)+'</title></circle>';
+ });
+ s+=dot(101,395,6,mint)+label(116,401,'Complete','start','axis')+dot(265,395,6,clay)+label(279,401,'Failed','start','axis')+label(627,401,'Time (min) →','end','axis');
+ plot(418,s,'Time versus filament mass. Successful part at '+t+' minutes and '+g+' grams. '+count+' failed attempts detailed in the ledger.');
+ const compact=v=>v>=10000?'$'+fmt(v/1000,1)+'k':usd(v);
+ const gap=full-unit;
+ show([['Cost / good part',compact(unit)],['Failed attempts',fmt(100*count/(count+good),1)+'%'],['Loss / good part',compact(spent/good)]],
+ 'Logged loss '+usd(spent)+' across '+good+' good parts. Charging every stop as a complete print gives '+usd(full)+' per good part'+(Math.abs(gap)<.005?', the same to the nearest cent.':', '+usd(Math.abs(gap))+(gap>0?' more.':' less.')));
+ const row=(label,time,mass,fees)=>[label,+time.toFixed(4),+mass.toFixed(4),(time*hour/60).toFixed(4),(mass*kg/1000).toFixed(4),fees.toFixed(4),(cost(time,mass)+fees).toFixed(4)];
+ table(['Run','Minutes','Grams','Machine $','Material $','Cleanup $','Total $'],[row(good+' good',good*t,good*g,0),...failed.map(([m,w],i)=>row('Stop '+(i+1),m,w,restart))]);
+}
+resetRows();
+
+refresh();
+</script>
+</body></html>

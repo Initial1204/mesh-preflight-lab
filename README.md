@@ -16,4 +16,23 @@ Download the [repository archive](https://github.com/Initial1204/mesh-preflight-
 
 The dimensions above are calculated from the input geometry. Each exercise includes a failure signature, an expected result and a browser workflow. Use any converter or slicer that supports the input. No account, AI generation or physical print is needed.
 
+## Additional experiments
+
+For offline exercises, download the full archive above and open each lab's README.
+
+| Lab | Reproducible result |
+| --- | --- |
+| [Binary precision](precision-lab/README.md) | Five tiny STL fixtures isolate rounding, split edges and extra sheets. Check the [edge counts](precision-lab/edge-incidence.md) or [read a 3MF unit](precision-lab/unit-cube.md). |
+| [Photo test card](photo-lab/README.md) | A transparent PNG and 72 probes distinguish three image workflows. [Measure the surface](photo-lab/sections.md) or [compare the exports](photo-lab/comparison.md). |
+| [FDM worksheet](cost-lab/README.md) | Check eleven synthetic cost scenarios. Separate [failed attempts](cost-lab/failure-model.md) from [rounding and allocation](cost-lab/rounding-and-allocation.md). |
+
+Six more browser experiments run entirely on your device.
+
+- [Rotate a part to fit the bed](https://initial1204.github.io/mesh-preflight-lab/orientation.html)
+- [Check a thin wall after scaling](https://initial1204.github.io/mesh-preflight-lab/wall-width.html)
+- [Reverse a triangle and watch the volume](https://initial1204.github.io/mesh-preflight-lab/signed-volume-winding.html)
+- [Preview quantized thickness steps](https://initial1204.github.io/mesh-preflight-lab/lithophane-tone-steps.html)
+- [Price the time lost to failures](https://initial1204.github.io/mesh-preflight-lab/failed-print-log.html)
+- [Compare supports with batch savings](https://initial1204.github.io/mesh-preflight-lab/batch-support-break-even.html)
+
 **Disclosure.** This project was prepared for [AI STL Generator](https://aistlgenerator.net/) using AI assistance. The links in the exercises open its free tools. These synthetic cases test specific behaviors. They do not establish an overall repair rate or guarantee a successful print.

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reverse a face on a cube and move it along the Z axis. Watch the signed volume drift while the physical cube stays the same size.">
+<title>Why a flipped triangle changes volume | AI STL Generator</title>
+<style>
+:root{--ink:#162c29;--dim:#536563;--line:#d9e1dc;--p:#086859;--s:#b94426;--mint:#dbf0e6;--paper:#fbfcf9}
+*{box-sizing:border-box}body{margin:0;background:#f1f4ee;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}main,header>div,footer{width:min(1110px,93%);margin:auto}header{background:#113d36;color:#fff}header>div,footer,.row,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{min-height:66px}.brand{font-weight:650;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}.brand svg{width:30px;height:32px}.mono,.tag,.num,td,output{font-family:"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums}.mono,.tag{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.mono{color:#b1dacb}.tag{color:var(--p)}.intro{padding:36px 0 26px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(32px,4.6vw,54px);line-height:1.09;letter-spacing:-.046em;margin:10px 0 13px;font-weight:675;text-wrap:balance}h2{font-size:21px;line-height:1.25;letter-spacing:-.025em}h3{font-size:17px;letter-spacing:-.01em;margin:16px 0 6px}p{max-width:78ch}.intro p{font-size:18px;color:#3f5753}.grid{display:grid;grid-template-columns:minmax(295px,.88fr) minmax(0,2fr);background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 4px 15px #1a483506}.controls{background:var(--paper);padding:22px 24px;border-right:1px solid var(--line)}.controls .row{margin-top:16px;gap:6px;flex-wrap:wrap}label,.controls h3{font-size:14px;font-weight:600}output{font-size:14px;color:var(--p);font-weight:bold}input,select,button{font:inherit;color:inherit;max-width:100%;border:1px solid #a3b7ad;border-radius:8px;background:#fff;padding:7px 10px;accent-color:var(--p)}select{width:100%;font-size:15px;margin-top:7px}input[type=range]{padding:0;width:100%;margin:7px 0 0;height:19px;cursor:pointer;display:block}input[type=number]{width:100%;font-size:16px;font-variant-numeric:tabular-nums}button{cursor:pointer;font-weight:620;font-size:14px;color:var(--p);line-height:1.3;padding:8px 11px}button:hover{background:var(--mint)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #0082a0;outline-offset:3px}button.small{padding:6px 9px;font-size:13px}button.primary{background:var(--p);border-color:var(--p);color:white}.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.viz{padding:24px 28px;min-width:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px}.stat{padding:13px 13px 11px;border-radius:11px;background:#eff4ef}.stat:first-child{background:var(--p);color:white}.stat small{display:block;font-size:13px;line-height:1.3;font-weight:500}.num{display:block;font-size:clamp(19px,2.35vw,29px);letter-spacing:-.055em;line-height:1.25;font-weight:650;margin-top:5px}.chart{width:100%;display:block;overflow:visible;font:15px "Segoe UI",system-ui,sans-serif;fill:var(--dim);margin:4px auto}.chart .axis{fill:var(--ink);font-weight:600}.chart .gridline{stroke:var(--line);stroke-width:1}.chart .zero{stroke:#829a92;stroke-width:1.4}.chart .guide{stroke:#607873;stroke-width:1.5;stroke-dasharray:4 5}.hint,figcaption,footer,.sub{color:var(--dim);font-size:14px}figcaption{margin-top:7px}.reading,.formula{padding:13px 15px;border-radius:9px;background:#e8f4ee;margin-top:15px;color:#165449}.reading{font-size:15px}.formula{font:15px/1.65 Consolas,monospace;overflow-wrap:anywhere}.warning{background:#ffefe5;color:#8e361d}.explain{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(16px,4vw,52px);margin:30px 0}.explain p{margin-top:10px}.explain p,.data p{color:#354c49}.data{border-radius:15px;border:1px solid var(--line);padding:22px 24px;background:white}.data p{margin:8px 0 14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f1f6f3;font-size:13px;font-weight:620}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}.picked{background:#e6f4eb}.neg{color:var(--s)}a{color:#075d51;text-underline-offset:3px;font-weight:620}.next{padding:22px 0 26px}.next p{margin-top:7px}footer{border-top:1px solid #c7d5ce;padding:18px 0 25px;flex-wrap:wrap}.line{border:0;border-top:1px solid var(--line);margin:18px 0 14px}.fields{display:grid;gap:12px 10px;grid-template-columns:1fr 1fr;margin-top:17px}.fields label{display:block}.fields input{margin-top:4px}.fields label span{display:block;font-size:13px}.fields input:invalid{background:#fff1ed;border-color:var(--s)}.error{color:#982f17;font-size:14px;margin-top:10px}.error:empty,[hidden]{display:none!important}
+@media(max-width:930px){.viz{padding:19px}.controls{padding:19px}.stat{padding:11px 8px}.stat small{font-size:12px}.chart{font-size:16px}}
+@media(max-width:795px){.grid,.explain{grid-template-columns:1fr}.controls{border:0;border-bottom:1px solid var(--line)}.intro{padding:25px 0 22px}.intro p{font-size:16px}.grid{border-radius:14px}.explain{margin:24px 0}.viz,.data{padding:18px}.fields{gap:10px}.row{flex-wrap:wrap}.stats{margin-bottom:16px}.num{font-size:clamp(16px,4.15vw,25px)}.heading{flex-wrap:wrap}.chart{font-size:17px}.mono{font-size:11px}.data h2{font-size:19px}.data p{font-size:14px}footer{font-size:13px}}
+@media(max-width:480px){main,header>div,footer{width:94%}header>div{min-height:57px}.brand{font-size:15px;gap:6px}.brand svg{width:24px}.viz{padding:16px 10px}.data{padding:16px 13px}.stat{padding:10px 6px}.stat small{font-size:11px;min-height:2.6em}.stats{gap:5px}.chart{font-size:18px}.reading{padding:10px;font-size:14px}.hint,figcaption{font-size:13px}th,td{padding:7px}.controls{padding:16px}.num{font-size:clamp(15px,4.6vw,21px)}}
+@media print{body{background:white;font-size:11pt}.controls{background:white}.grid{display:block}.controls{border:0}.grid,.explain,.data{break-inside:avoid}header,button,.presets,input[type=range]{display:none}.chart{max-height:280px}.stat:first-child{color:var(--ink)}.viz{padding:15px}.intro{padding:15px 0}.controls .row{margin-top:3px}.controls{padding:10px}.fields{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body data-slug="signed-volume-winding">
+<header><div><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 34" fill="none" stroke="#c8f0dc" stroke-width="1.8" stroke-linejoin="round"><path d="M16 2 30 10V25L16 32 2 25V10Z M2 10 16 18 30 10M16 18V32"/><path d="M2 25 16 2 30 25Z" stroke="#90c9b1"/></svg>AI STL Generator</div><span class="mono">Print lab &nbsp; / &nbsp; 01</span></div></header>
+<main>
+<section class="intro"><div class="tag">Geometry  /  Triangle winding</div>
+<h1>Why a flipped triangle changes volume</h1><p>Reverse a face on a cube and move it along the Z axis. Watch the signed volume drift while the physical cube stays the same size.</p></section>
+<div class="grid">
+<form class="controls" id="controls" autocomplete="off">
+<div class="heading"><h2>Cube geometry</h2><button type="reset" class="small">Reset</button></div>
+<div class="row"><label for="mode">Triangle orientation</label></div><select id="mode"><option value="0">All outward</option><option value="1" selected>One top triangle reversed</option><option value="2">Both top triangles reversed</option><option value="3">Entire shell reversed</option></select><div class="row"><label for="side">Side length</label><output for="side" data-d="0" data-unit=" mm"></output></div><input type="range" id="side" min="10" max="60" step="1" value="30"><div class="row"><label for="offset">Center Z</label><output for="offset" data-d="0" data-unit=" mm"></output></div><input type="range" id="offset" min="-60" max="60" step="1" value="15"><div class="presets"><button class="small" type="button" onclick="preset({offset:0})">Center cube</button><button class="small" type="button" onclick="preset({mode:0})">All outward</button></div><hr class="line"><p class="hint">Try centering the cube, then move its center below the origin. Each triangle keeps the same three points relative to the cube.</p>
+<div class="error" role="alert" id="error"></div></form>
+<section class="viz" id="viz" aria-label="Experiment results">
+<div id="stats" class="stats" aria-live="polite"></div>
+<figure><svg class="chart" id="plot" role="img"></svg><figcaption>The drawing marks reversed triangles in orange. Bars sum the two signed tetrahedron volumes on each face. The cube stays centered in the drawing as the calculation origin shifts relative to it.</figcaption></figure>
+<p class="reading" id="reading" aria-live="polite"></p>
+</section>
+</div>
+<noscript>Enable JavaScript to recalculate the chart and download the data. The worked example below covers the default inputs.</noscript>
+<div class="explain"><section><h2>Add the signed tetrahedra</h2><p>Each ordered triangle (a, b, c) forms a tetrahedron with the origin. Swapping b and c reverses its sign. Sum all 12 contributions before taking the magnitude.</p><div class="formula">Vᵢ = a · (b × c) / 6<br>Magnitude error = ||ΣVᵢ| − L³| / L³ × 100%</div><p>On a consistently oriented closed cube, translation cancels out. A reversed triangle breaks that cancellation. Two adjacent triangles should traverse their shared edge in opposite directions. This test counts violations across all 18 edges.</p></section>
+<section><h2>Reproduce the example</h2><p>Reset to a 30 mm cube centered at Z = 15 mm. Its top lies at Z = 30 mm. One top triangle has area 450 mm² and contributes 450 × 30 / 3 = 4,500 mm³.</p><p>Reversing that triangle subtracts twice its contribution from 27,000 mm³. The signed sum is 18,000 mm³, a 33.33% shortfall. Center the cube at Z = 0 mm and the sum rises to 22,500 mm³.</p><p>Reverse the whole shell for a different result. All edge directions agree across neighbors, yet the total becomes −27,000 mm³.</p></section></div>
+<section class="data" id="data"><div class="heading"><h2>All 12 triangle contributions</h2><button type="button" id="csv" class="primary">Download CSV</button></div><p class="sub">Vertices 0–3 run counterclockwise on the bottom when viewed from +Z, starting at (−L/2, −L/2, Z−L/2). Vertices 4–7 sit directly above them. Values are rounded after calculation.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="All 12 triangle contributions"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></section>
+<section class="next"><h2>Check a suspect mesh</h2><p><a href="https://aistlgenerator.net/stl-viewer">Open the STL viewer</a> to check the scale and overall shape. If volume changes after a rigid translation, inspect edge orientation, holes and duplicate faces in a mesh editor. A matching magnitude alone cannot certify a solid.</p></section>
+</main>
+<footer><span>Created by AI STL Generator. The linked tool is ours.</span><span>All calculations run in this browser.</span><a style="color:inherit;text-decoration:underline" href="./#workbench">All lab exercises</a></footer>
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const n=id=>Number($(id).value);
+const fmt=(x,d=1)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=x=>'$'+fmt(x,2);
+const delta=(x,d=1)=>(x>0?'+':'')+fmt(x,d);
+const mint='#087665',clay='#bc4828',ink='#153d36',pale='#d9ece1';
+const line=(x1,y1,x2,y2,c='gridline')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+c+'"/>';
+const label=(x,y,t,anchor='middle',cl='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cl+'">'+t+'</text>';
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const path=(coords,c,w=2.5)=>'<polyline points="'+coords.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+function plot(h,content,summary){
+ $('plot').setAttribute('viewBox','0 0 660 '+h);
+ $('plot').setAttribute('aria-label',summary);
+ $('plot').innerHTML=content;
+}
+function show(stats,reading,warn=false){
+ $('stats').innerHTML=stats.map(([k,v])=>'<div class="stat"><small>'+k+'</small><strong class="num">'+v+'</strong></div>').join('');
+ $('reading').textContent=reading;
+ $('reading').className='reading'+(warn?' warning':'');
+}
+let exportRows=[];
+function table(head,rows,selected=-1){
+ exportRows=[head,...rows];
+ $('thead').innerHTML='<tr>'+head.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr>';
+ $('tbody').innerHTML=rows.map((row,i)=>'<tr class="'+(selected===i?'picked':'')+'">'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+$('csv').addEventListener('click',()=>{
+ const raw=exportRows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const temp=URL.createObjectURL(new Blob([raw],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=temp;a.download=document.body.dataset.slug+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(temp),1500);
+});
+function refresh(){
+ const bad=[...$('controls').querySelectorAll('input')].find(e=>!e.validity.valid);
+ $('error').textContent=bad?'Check the highlighted value. '+bad.validationMessage:'';
+ $('viz').hidden=$('data').hidden=!!bad;
+ if(bad)return;
+ $('controls').querySelectorAll('output').forEach(o=>o.textContent=fmt(n(o.htmlFor.value),Number(o.dataset.d))+o.dataset.unit);
+ update();
+}
+function preset(overrides){for(const [key,v] of Object.entries(overrides))$(key).value=v;refresh()}
+$('controls').addEventListener('input',refresh);
+$('controls').addEventListener('reset',()=>setTimeout(()=>{if(typeof resetRows==='function')resetRows();refresh()},0));
+$('controls').addEventListener('submit',e=>e.preventDefault());
+
+function signed(a,b,c){
+ const [x,y,z]=a,[i,j,k]=b,[u,v,w]=c;
+ return (x*(j*w-k*v)+y*(k*u-i*w)+z*(i*v-j*u))/6;
+}
+function update(){
+ const L=n('side'),half=L/2,z=n('offset'),mode=n('mode');
+ const pts=[[-1,-1],[1,-1],[1,1],[-1,1]];
+ const vertices=[-1,1].flatMap(s=>pts.map(([x,y])=>[x*half,y*half,z+s*half]));
+ const faces=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+ const names=['−Z','+Z','−Y','+X','+Y','−X'];
+ const triangles=faces.flatMap(([a,b,c,d])=>[[a,b,c],[a,c,d]]);
+ const edge=new Map(), sums=faces.map(()=>0);
+ const rows=[],flip=[];
+ triangles.forEach(([a,b,c],i)=>{
+  const f=Math.floor(i/2);
+  flip[i]=mode===3 || (f===1 && i-2<mode);
+  if(flip[i])[b,c]=[c,b];
+  const v=signed(vertices[a],vertices[b],vertices[c]);
+  sums[f]+=v;
+  for(const [u,w] of [[a,b],[b,c],[c,a]]){
+   const key=Math.min(u,w)+'/'+Math.max(u,w);
+   edge.set(key,(edge.get(key)||0)+(u<w?1:-1));
+  }
+  rows.push([i+1,names[f],[a,b,c].join(' → '),flip[i]?'Inward':'Outward',v.toFixed(3),L,z]);
+ });
+ const bad=[...edge.values()].filter(Boolean).length,total=sums.reduce((a,b)=>a+b,0);
+ const err=100*Math.abs(Math.abs(total)-L**3)/L**3;
+ let s=label(143,24,'Visible faces','middle','axis')+label(447,24,'Signed volume (cm³)','middle','axis');
+ const iso=vertices.map(([x,y,h])=>[142+(x-y)/L*108,157+(x+y)/L*52-(h-z)/L*116]);
+ for(const f of [4,3,1]){
+  for(const i of [2*f,2*f+1]){
+   const points=triangles[i].map(j=>iso[j]);
+   const col=flip[i]?(i%2?'#e88055':'#f6aa79'):({1:'#b0e3cf',4:'#65af98',3:'#44a891'}[f]);
+   s+='<polygon stroke="white" stroke-width="2" fill="'+col+'" points="'+points.map(p=>p.join(',')).join(' ')+'"/>';
+   const [x,y]=[0,1].map(k=>points.reduce((sum,p)=>sum+p[k],0)/3);
+   s+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="#071f1b" font-weight="700">'+(i+1)+'</text>';
+  }
+ }
+ const scale=100/Math.max(1,...sums.map(x=>Math.abs(x/1000)));
+ s+=line(442,36,442,266,'zero')+label(442,289,'0');
+ sums.forEach((v,i)=>{
+  const y=53+38*i,w=v/1000*scale;
+  s+=label(314,y+6,names[i],'end','axis')+rect(442+Math.min(0,w),y-10,Math.abs(w),20,w<0?clay:mint,3)+label(651,y+6,fmt(v/1000,3),'end');
+ });
+ s+=label(143,289,'Side '+L+' mm');
+ plot(301,s,'Cube with '+flip.filter(Boolean).length+' reversed triangles. Signed face contributions in cubic centimeters are '+sums.map(v=>(v/1000).toFixed(3)).join(', '));
+ show([['Signed sum · cm³',fmt(total/1000,3)],['Magnitude error',fmt(err,2)+'%'],['Edge conflicts',bad+' / 18']],
+  'True volume '+fmt(L**3/1000,3)+' cm³. '+(bad?'Mixed winding can give a plausible volume at some offsets. Move Center Z and compare.':total<0?'Every triangle points inward. Reversing the entire shell restores the positive sign.':'All triangle orientations agree and point outward. Moving the origin leaves the sum unchanged.'),bad>0||total<0);
+ table(['Triangle','Face','Vertex order','Direction','Signed mm³','Side mm','Center Z mm'],rows);
+}
+
+refresh();
+</script>
+</body></html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare a 17-step grayscale wedge with an upright panel built from whole extrusion lines. See where adjacent shades ask for the same number of lines.">
+<title>Which lithophane tones merge? | AI STL Generator</title>
+<style>
+:root{--ink:#162c29;--dim:#536563;--line:#d9e1dc;--p:#086859;--s:#b94426;--mint:#dbf0e6;--paper:#fbfcf9}
+*{box-sizing:border-box}body{margin:0;background:#f1f4ee;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}main,header>div,footer{width:min(1110px,93%);margin:auto}header{background:#113d36;color:#fff}header>div,footer,.row,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{min-height:66px}.brand{font-weight:650;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}.brand svg{width:30px;height:32px}.mono,.tag,.num,td,output{font-family:"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums}.mono,.tag{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.mono{color:#b1dacb}.tag{color:var(--p)}.intro{padding:36px 0 26px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(32px,4.6vw,54px);line-height:1.09;letter-spacing:-.046em;margin:10px 0 13px;font-weight:675;text-wrap:balance}h2{font-size:21px;line-height:1.25;letter-spacing:-.025em}h3{font-size:17px;letter-spacing:-.01em;margin:16px 0 6px}p{max-width:78ch}.intro p{font-size:18px;color:#3f5753}.grid{display:grid;grid-template-columns:minmax(295px,.88fr) minmax(0,2fr);background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 4px 15px #1a483506}.controls{background:var(--paper);padding:22px 24px;border-right:1px solid var(--line)}.controls .row{margin-top:16px;gap:6px;flex-wrap:wrap}label,.controls h3{font-size:14px;font-weight:600}output{font-size:14px;color:var(--p);font-weight:bold}input,select,button{font:inherit;color:inherit;max-width:100%;border:1px solid #a3b7ad;border-radius:8px;background:#fff;padding:7px 10px;accent-color:var(--p)}select{width:100%;font-size:15px;margin-top:7px}input[type=range]{padding:0;width:100%;margin:7px 0 0;height:19px;cursor:pointer;display:block}input[type=number]{width:100%;font-size:16px;font-variant-numeric:tabular-nums}button{cursor:pointer;font-weight:620;font-size:14px;color:var(--p);line-height:1.3;padding:8px 11px}button:hover{background:var(--mint)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #0082a0;outline-offset:3px}button.small{padding:6px 9px;font-size:13px}button.primary{background:var(--p);border-color:var(--p);color:white}.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.viz{padding:24px 28px;min-width:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px}.stat{padding:13px 13px 11px;border-radius:11px;background:#eff4ef}.stat:first-child{background:var(--p);color:white}.stat small{display:block;font-size:13px;line-height:1.3;font-weight:500}.num{display:block;font-size:clamp(19px,2.35vw,29px);letter-spacing:-.055em;line-height:1.25;font-weight:650;margin-top:5px}.chart{width:100%;display:block;overflow:visible;font:15px "Segoe UI",system-ui,sans-serif;fill:var(--dim);margin:4px auto}.chart .axis{fill:var(--ink);font-weight:600}.chart .gridline{stroke:var(--line);stroke-width:1}.chart .zero{stroke:#829a92;stroke-width:1.4}.chart .guide{stroke:#607873;stroke-width:1.5;stroke-dasharray:4 5}.hint,figcaption,footer,.sub{color:var(--dim);font-size:14px}figcaption{margin-top:7px}.reading,.formula{padding:13px 15px;border-radius:9px;background:#e8f4ee;margin-top:15px;color:#165449}.reading{font-size:15px}.formula{font:15px/1.65 Consolas,monospace;overflow-wrap:anywhere}.warning{background:#ffefe5;color:#8e361d}.explain{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(16px,4vw,52px);margin:30px 0}.explain p{margin-top:10px}.explain p,.data p{color:#354c49}.data{border-radius:15px;border:1px solid var(--line);padding:22px 24px;background:white}.data p{margin:8px 0 14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f1f6f3;font-size:13px;font-weight:620}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}.picked{background:#e6f4eb}.neg{color:var(--s)}a{color:#075d51;text-underline-offset:3px;font-weight:620}.next{padding:22px 0 26px}.next p{margin-top:7px}footer{border-top:1px solid #c7d5ce;padding:18px 0 25px;flex-wrap:wrap}.line{border:0;border-top:1px solid var(--line);margin:18px 0 14px}.fields{display:grid;gap:12px 10px;grid-template-columns:1fr 1fr;margin-top:17px}.fields label{display:block}.fields input{margin-top:4px}.fields label span{display:block;font-size:13px}.fields input:invalid{background:#fff1ed;border-color:var(--s)}.error{color:#982f17;font-size:14px;margin-top:10px}.error:empty,[hidden]{display:none!important}
+@media(max-width:930px){.viz{padding:19px}.controls{padding:19px}.stat{padding:11px 8px}.stat small{font-size:12px}.chart{font-size:16px}}
+@media(max-width:795px){.grid,.explain{grid-template-columns:1fr}.controls{border:0;border-bottom:1px solid var(--line)}.intro{padding:25px 0 22px}.intro p{font-size:16px}.grid{border-radius:14px}.explain{margin:24px 0}.viz,.data{padding:18px}.fields{gap:10px}.row{flex-wrap:wrap}.stats{margin-bottom:16px}.num{font-size:clamp(16px,4.15vw,25px)}.heading{flex-wrap:wrap}.chart{font-size:17px}.mono{font-size:11px}.data h2{font-size:19px}.data p{font-size:14px}footer{font-size:13px}}
+@media(max-width:480px){main,header>div,footer{width:94%}header>div{min-height:57px}.brand{font-size:15px;gap:6px}.brand svg{width:24px}.viz{padding:16px 10px}.data{padding:16px 13px}.stat{padding:10px 6px}.stat small{font-size:11px;min-height:2.6em}.stats{gap:5px}.chart{font-size:18px}.reading{padding:10px;font-size:14px}.hint,figcaption{font-size:13px}th,td{padding:7px}.controls{padding:16px}.num{font-size:clamp(15px,4.6vw,21px)}}
+@media print{body{background:white;font-size:11pt}.controls{background:white}.grid{display:block}.controls{border:0}.grid,.explain,.data{break-inside:avoid}header,button,.presets,input[type=range]{display:none}.chart{max-height:280px}.stat:first-child{color:var(--ink)}.viz{padding:15px}.intro{padding:15px 0}.controls .row{margin-top:3px}.controls{padding:10px}.fields{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body data-slug="lithophane-tone-steps">
+<header><div><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 34" fill="none" stroke="#c8f0dc" stroke-width="1.8" stroke-linejoin="round"><path d="M16 2 30 10V25L16 32 2 25V10Z M2 10 16 18 30 10M16 18V32"/><path d="M2 25 16 2 30 25Z" stroke="#90c9b1"/></svg>AI STL Generator</div><span class="mono">Print lab &nbsp; / &nbsp; 02</span></div></header>
+<main>
+<section class="intro"><div class="tag">Light & material  /  Upright lithophanes</div>
+<h1>Which lithophane tones merge?</h1><p>Compare a 17-step grayscale wedge with an upright panel built from whole extrusion lines. See where adjacent shades ask for the same number of lines.</p></section>
+<div class="grid">
+<form class="controls" id="controls" autocomplete="off">
+<div class="heading"><h2>Slice assumptions</h2><button type="reset" class="small">Reset</button></div>
+<div class="row"><label for="width">Nozzle / extrusion width (mm)</label></div><select id="width"><option value="0.28">0.25 nozzle / 0.28 line</option><option value="0.42">0.40 nozzle / 0.42 line</option><option value="0.45" selected>0.40 nozzle / 0.45 line</option><option value="0.48">0.40 nozzle / 0.48 line</option><option value="0.66">0.60 nozzle / 0.66 line</option><option value="0.9">0.80 nozzle / 0.90 line</option></select><div class="row"><label for="thin">White thickness</label><output for="thin" data-d="2" data-unit=" mm"></output></div><input type="range" id="thin" min="0.3" max="1.4" step="0.05" value="0.8"><div class="row"><label for="thick">Black thickness</label><output for="thick" data-d="2" data-unit=" mm"></output></div><input type="range" id="thick" min="1.6" max="4.4" step="0.05" value="3.2"><div class="row"><label for="gamma">Curve exponent</label><output for="gamma" data-d="1" data-unit=""></output></div><input type="range" id="gamma" min="0.5" max="2.5" step="0.1" value="1"><div class="row"><label for="pick">Inspect a sample</label></div><select id="pick"><option value="0">1 of 17  ·  gray 0</option><option value="1">2 of 17  ·  gray 16</option><option value="2">3 of 17  ·  gray 32</option><option value="3">4 of 17  ·  gray 48</option><option value="4">5 of 17  ·  gray 64</option><option value="5">6 of 17  ·  gray 80</option><option value="6">7 of 17  ·  gray 96</option><option value="7">8 of 17  ·  gray 112</option><option value="8" selected>9 of 17  ·  gray 128</option><option value="9">10 of 17  ·  gray 144</option><option value="10">11 of 17  ·  gray 160</option><option value="11">12 of 17  ·  gray 176</option><option value="12">13 of 17  ·  gray 192</option><option value="13">14 of 17  ·  gray 208</option><option value="14">15 of 17  ·  gray 224</option><option value="15">16 of 17  ·  gray 240</option><option value="16">17 of 17  ·  gray 255</option></select><div class="presets"><button class="small" type="button" onclick="preset({width:0.28})">Fine lines</button><button class="small" type="button" onclick="preset({width:0.9})">Wide lines</button></div>
+<div class="error" role="alert" id="error"></div></form>
+<section class="viz" id="viz" aria-label="Experiment results">
+<div id="stats" class="stats" aria-live="polite"></div>
+<figure><svg class="chart" id="plot" role="img"></svg><figcaption>The top strip shows the input grays. Green follows target thickness. The orange staircase snaps each sample to the nearest whole line. Equal heights indicate possible loss of contrast.</figcaption></figure>
+<p class="reading" id="reading" aria-live="polite"></p>
+</section>
+</div>
+<noscript>Enable JavaScript to recalculate the chart and download the data. The worked example below covers the default inputs.</noscript>
+<div class="explain"><section><h2>Convert a gray value to a wall</h2><p>A gray code g runs from 0 for black to 255 for white. Set a white base b, black thickness d and exponent e. For a nominal line width w, the approximation uses at least one line.</p>
+<div class="formula">t = b + (d − b) × (1 − g/255)ᵉ<br>lines = max(1, round(t / w))<br>error = lines × w − t</div>
+<p>The preset pairs are illustrative. The calculation uses extrusion width, which can differ from nozzle diameter. Real slicers may overlap paths, vary their width or fill gaps. This screen cannot predict optical brightness or the exact number of visible tones.</p></section>
+<section><h2>Reproduce the example</h2><p>Reset to 0.80–3.20 mm, exponent 1 and a 0.45 mm line. Gray 128 calls for 1.995 mm. Four lines give 1.800 mm, about 0.195 mm thinner than requested.</p><p>Gray 144 calls for 1.845 mm. It also rounds to four lines. Of the 17 samples, only six nominal thicknesses remain, from two through seven lines.</p><p>Choose Fine lines to compare the same ramp at 0.28 mm. Inspect the middle shades in your slicer before changing the nozzle.</p></section></div>
+<section class="data" id="data"><div class="heading"><h2>Grayscale wedge data</h2><button type="button" id="csv" class="primary">Download CSV</button></div><p class="sub">The 17 gray codes are 0, 16, …, 240 and 255. The highlighted row follows the selected sample. A negative difference means the nominal line stack is thinner than its target.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Grayscale wedge data"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div></section>
+<section class="next"><h2>Test with your filament</h2><p>Prepare a stepped grayscale image in the <a href="https://aistlgenerator.net/lithophane-maker">lithophane maker</a>. Slice the panel upright so thickness lies in the XY plane. Print the wedge first and view it under the intended backlight. A flat panel requires a separate layer-height test.</p></section>
+</main>
+<footer><span>Created by AI STL Generator. The linked tool is ours.</span><span>All calculations run in this browser.</span><a style="color:inherit;text-decoration:underline" href="./#workbench">All lab exercises</a></footer>
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const n=id=>Number($(id).value);
+const fmt=(x,d=1)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=x=>'$'+fmt(x,2);
+const delta=(x,d=1)=>(x>0?'+':'')+fmt(x,d);
+const mint='#087665',clay='#bc4828',ink='#153d36',pale='#d9ece1';
+const line=(x1,y1,x2,y2,c='gridline')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+c+'"/>';
+const label=(x,y,t,anchor='middle',cl='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cl+'">'+t+'</text>';
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const path=(coords,c,w=2.5)=>'<polyline points="'+coords.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+function plot(h,content,summary){
+ $('plot').setAttribute('viewBox','0 0 660 '+h);
+ $('plot').setAttribute('aria-label',summary);
+ $('plot').innerHTML=content;
+}
+function show(stats,reading,warn=false){
+ $('stats').innerHTML=stats.map(([k,v])=>'<div class="stat"><small>'+k+'</small><strong class="num">'+v+'</strong></div>').join('');
+ $('reading').textContent=reading;
+ $('reading').className='reading'+(warn?' warning':'');
+}
+let exportRows=[];
+function table(head,rows,selected=-1){
+ exportRows=[head,...rows];
+ $('thead').innerHTML='<tr>'+head.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr>';
+ $('tbody').innerHTML=rows.map((row,i)=>'<tr class="'+(selected===i?'picked':'')+'">'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+$('csv').addEventListener('click',()=>{
+ const raw=exportRows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const temp=URL.createObjectURL(new Blob([raw],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=temp;a.download=document.body.dataset.slug+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(temp),1500);
+});
+function refresh(){
+ const bad=[...$('controls').querySelectorAll('input')].find(e=>!e.validity.valid);
+ $('error').textContent=bad?'Check the highlighted value. '+bad.validationMessage:'';
+ $('viz').hidden=$('data').hidden=!!bad;
+ if(bad)return;
+ $('controls').querySelectorAll('output').forEach(o=>o.textContent=fmt(n(o.htmlFor.value),Number(o.dataset.d))+o.dataset.unit);
+ update();
+}
+function preset(overrides){for(const [key,v] of Object.entries(overrides))$(key).value=v;refresh()}
+$('controls').addEventListener('input',refresh);
+$('controls').addEventListener('reset',()=>setTimeout(()=>{if(typeof resetRows==='function')resetRows();refresh()},0));
+$('controls').addEventListener('submit',e=>e.preventDefault());
+
+function update(){
+ const b=n('thin'),d=n('thick'),e=n('gamma'),w=n('width'),pick=n('pick');
+ const data=Array.from({length:17},(_,i)=>{
+  const g=Math.min(i*16,255),t=b+(d-b)*(1-g/255)**e;
+  const lines=Math.max(1,Math.round(t/w+1e-12)),actual=lines*w;
+  return {g,t,lines,actual,error:actual-t};
+ });
+ const maxY=Math.ceil(Math.max(d,...data.map(a=>a.actual))*2)/2;
+ const y=t=>296-210*t/maxY, x=i=>72+34*i;
+ let s=label(55,17,'Input gray','start','axis')+label(632,17,'Gray '+data[pick].g,'end','axis');
+ s+=rect(54,27,580,31,'#acbdb8',2);
+ for(let i=0;i<=4;i++){
+  const value=i*maxY/4;
+  s+=line(55,y(value),633,y(value))+label(47,y(value)+5,fmt(value,2),'end');
+ }
+ s+=label(54,78,'Wall thickness (mm)','start','axis');
+ const steps=[],curve=[];
+ data.forEach(({g,t,actual},i)=>{
+  s+=rect(x(i)-17,28,34,29,'rgb('+g+','+g+','+g+')');
+  if(i%4===0)s+=label(x(i),321,g);
+  curve.push([x(i),y(t)]);
+  steps.push([x(i)-17,y(actual)],[x(i)+17,y(actual)]);
+ });
+ s+=path(curve,mint,3)+path(steps,clay,3)+line(x(pick),85,x(pick),296,'guide');
+ const sample=data[pick];
+ s+='<rect x="'+(x(pick)-16)+'" y="25" width="32" height="35" fill="none" stroke="'+clay+'" stroke-width="3"/>';
+ s+=dot(x(pick),y(sample.t),6,mint)+dot(x(pick),y(sample.actual),5,clay);
+ s+=dot(94,351,5,mint)+label(107,356,'Target','start','axis')+dot(293,351,5,clay)+label(306,356,'Whole lines','start','axis')+label(633,356,'Gray code →','end');
+ const count=new Set(data.map(a=>a.lines)).size;
+ plot(369,s,'17 grayscale samples yield '+count+' different nominal thicknesses. Gray '+sample.g+' maps to '+sample.lines+' extrusion lines.');
+ const maxErr=Math.max(...data.map(a=>Math.abs(a.error)));
+ const same=data.filter(a=>a!==sample&&a.lines===sample.lines).map(a=>a.g);
+ show([['Distinct stacks',count+' / 17'],['Selected line count',sample.lines],['Max error · mm',fmt(maxErr,3)]],
+ 'Gray '+sample.g+' targets '+fmt(sample.t,3)+' mm. '+sample.lines+' × '+fmt(w,2)+' mm gives '+fmt(sample.actual,3)+' mm ('+delta(sample.error,3)+' mm). '+(same.length?'Same stack for gray '+same.join(', ')+'.':'This sample has a unique line count.'));
+ table(['Gray','Target mm','Lines','Stack mm','Difference mm','Width mm','White mm','Black mm','Exponent'],data.map(a=>[a.g,a.t.toFixed(4),a.lines,a.actual.toFixed(4),a.error.toFixed(4),w,b,d,e]),pick);
+}
+
+refresh();
+</script>
+</body></html>

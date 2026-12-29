@@ -1,0 +1,12 @@
+case,grams,usd_per_kg,extra_pct,parts,hours,minutes,watts,usd_per_kwh,labor_minutes,usd_per_labor_h,usd_per_machine_h,fail_pct,failed_cost_pct
+example,120,20,10,3,4,30,120,0.20,6,18,0.40,0,100
+workshop,250,22,20,4,1,15,200,0.32,12,15,0.80,0,100
+free_inputs,1,0,0,1,0,1,0,0,0,0,0,0,100
+tiny_charge,1,1,0,1,0,1,0,0,0,0,0,0,100
+half_cent,1000,1.005,0,2,1,0,0,0,0,0,0,0,100
+four_ties,1,5,0,4,0,30,100,0.10,0.5,0.60,0.01,0,100
+shared_setup,100,25,0,4,2,0,100,0.25,15,24,0.75,0,100
+three_parts,50,20,0,3,1,0,0,0,0,0,0,0,100
+late_failure,250,20,0,2,2,0,250,0.20,6,19,0.50,20,100
+early_failure,250,20,0,2,2,0,250,0.20,6,19,0.50,20,25
+stress_case,250,20,0,2,2,0,250,0.20,6,19,0.50,99,100
