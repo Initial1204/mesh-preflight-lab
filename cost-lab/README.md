@@ -18,6 +18,8 @@ The first command prints a CSV. The second compares the eight displayed amounts 
 
 ## Check one plate by hand
 
+For a finished piece, compare the [order and uniform unit pricing rules](order-pricing.md).
+
 Use `workshop` in [plates.csv](plates.csv). Enter the following assumptions into the [3D printing cost calculator](https://aistlgenerator.net/3d-printing-cost-calculator) to compare its six displayed amounts with the local audit. The two retry columns belong to the offline model.
 
 | Cost | Inputs for one plate | USD |

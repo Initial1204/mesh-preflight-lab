@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which jobs fit on the last of a spool? | Mesh preflight lab</title><link rel="stylesheet" href="lab.css">
+<style>table{width:100%;border-collapse:collapse}td,th{padding:9px 3px;text-align:left;border-bottom:1px solid #c1d2cb}td:last-child{text-align:right}meter{width:100%;height:36px}input{max-width:100%}#pick{padding:18px;background:#d9e9df;border-radius:12px}label{display:inline-block;margin:12px 15px 0 0}article{max-width:720px;margin:auto}h1{overflow-wrap:anywhere} @media(max-width:570px){table{font-size:12px}h1{font-size:30px}}</style>
+<main><nav><strong>MESH PREFLIGHT LAB</strong><a href="./#workbench">All experiments</a></nav><article>
+<h1>Which jobs fit on the last of a spool?</h1>
+<p>Three orders are waiting. You can run each once. Enter the usable grams left and a time window. The planner tries all eight subsets and keeps the most jobs, breaking ties by the shortest run.</p>
+<label>Usable grams <input id="grams" type="number" value="15" step="any" min="0" max="100000" required></label>
+<label>Time available (min) <input id="time" type="number" value="75" min="0" max="100000" required></label>
+<label>Density (g/cm³) <input id="rho" type="number" value="1.24" min="0.1" max="20" step="any" required></label>
+<table><thead><tr><th>Model</th><th>Length</th><th>Time</th><th>Mass</th></tr></thead><tbody></tbody></table>
+<div id="pick" role="status"></div><meter aria-label="Share of filament allocated" max="1" value="0"></meter>
+<h2>Why two files can fit</h2>
+<p>A 1.75 mm strand has a cross section of about 2.405 mm². At the example density the bowl and vase together need about 14.1 g. Their slicer times sum to 71 minutes and 32 seconds. A 70-minute window rules out this combination. A 15 g budget rules out the relief even if the time window grows.</p>
+<p>The table records PrusaSlicer 2.9.8 estimates for the individual meshes at 0.2 mm layers, a 0.4 mm nozzle and no supports. The program adds separate jobs. It omits changeover, heating delays, retries and added supports. Deduct a reserve before planning. Review overhangs before printing.</p>
+<h2>Check your inputs</h2>
+<p>Use the <a href="https://aistlgenerator.net/3d-printer-filament-calculator">filament calculator</a> to subtract the empty reel and a reserve. For a power budget, use the <a href="https://aistlgenerator.net/3d-printer-electricity-cost-calculator">per-phase electricity estimate</a> once per start, taking care to exclude warm-up from the running time.</p>
+<footer>Created by AI STL Generator using AI assistance. Both linked tools are ours.</footer></article></main>
+<script>
+const models=[['Bowl',1639.94,1436],['Vase',3089.24,2856],['Relief',5810.98,6495]]
+const fields=[...document.querySelectorAll('input')],box=document.querySelector('#pick'),bar=document.querySelector('meter')
+function draw(){
+ const table=document.querySelector('tbody')
+ if(fields.some(x=>!x.validity.valid)){box.textContent='Check the three inputs.';table.textContent='';bar.value=0;return}
+ const [g,t,d]=fields.map(x=>x.valueAsNumber),mass=mm=>Math.PI*.875**2*mm*d/1000
+ table.innerHTML=models.map(([name,len,s])=>'<tr><td>'+name+'</td><td>'+len+' mm</td><td>'+Math.floor(s/60)+'m '+s%60+'s</td><td>'+mass(len).toFixed(2)+' g</td></tr>').join('')
+ let best=[],secs=0,total=0
+ for(let n=1;n<8;n++){
+  const jobs=models.filter((_,i)=>n&(1<<i)),sum=i=>jobs.reduce((a,r)=>a+r[i],0)
+  if(sum(2)>t*60||mass(sum(1))>g)continue
+  if(jobs.length>best.length||jobs.length===best.length&&sum(2)<secs){best=jobs;secs=sum(2);total=mass(sum(1))}
+ }
+ box.textContent=(best.map(j=>j[0]).join(' + ')||'No job fits')+' · '+(secs/60).toFixed(2)+' min · '+(g-total).toFixed(2)+' g left'
+ bar.value=g?total/g:0
+}
+document.oninput=draw;draw()
+</script></html>
