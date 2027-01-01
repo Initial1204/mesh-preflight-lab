@@ -16,6 +16,10 @@ Download the [repository archive](https://github.com/Initial1204/mesh-preflight-
 
 The dimensions above are calculated from the input geometry. Each exercise includes a failure signature, an expected result and a browser workflow. Use any converter or slicer that supports the input. No account, AI generation or physical print is needed.
 
+## Bench tests
+
+[Choose from 20 diagnostic cases](bench/README.md) with downloadable models, image targets and production worksheets. Try the four-fin 3MF to check instancing, or compare two spool weights before a long print.
+
 ## Additional experiments
 
 For offline exercises, download the full archive above and open each lab's README.

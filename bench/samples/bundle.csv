@@ -1,0 +1,3 @@
+unit_USD,packing_USD,quantity,fixed_USD,fee_pct,margin_pct
+3.5,1.6,1,0.30,5,20
+3.5,1.6,6,0.30,5,20

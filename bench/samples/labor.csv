@@ -1,0 +1,3 @@
+grams,USD_kg,extra_pct,count,hours,watts,USD_kWh,labor_min,USD_hour,wear_USD_h
+100,22,0,5,3,100,0.2,12,18,0.4
+110,22,0,5,3,100,0.2,5,18,0.4
